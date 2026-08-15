@@ -35,6 +35,13 @@ def get_total_price(order_id):
     cursor.close()
     return result
 
+def insert_order_tracking(order_id:int, status: str):
+    cursor = cnx.cursor()
+    query = "INSERT INTO order_tracking (order_id, status) VALUES (%s, %s)"
+    cursor.execute(query, (order_id, status))
+    cnx.commit()
+    cursor.close()
+
 def get_next_order_id():
     cursor = cnx.cursor()
     query = 'SELECT max(order_id) FROM orders'
